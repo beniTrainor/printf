@@ -1,6 +1,6 @@
 #include "ft_printf.h"
-#include "libft.h"
 #include <stdio.h>
+#include "libft.h"
 
 int	ft_printf_str(char *str)
 {
@@ -36,12 +36,15 @@ int	ft_printf_int(int n)
 	return (len); 
 }
 
-int	ft_print_hex(uintptr_t n)
+int	ft_print_hex(uintmax_t n, char specifier)
 {
 	char	*hexchars;
 	int		sum;
 
-	hexchars = "0123456789abcdef";
+	if (specifier == 'x')
+		hexchars = "0123456789abcdef";
+	else if (specifier == 'X')
+		hexchars = "0123456789ABCDEF";
 	if (n < 16)
 	{
 		ft_putchar_fd(hexchars[n], 1);
@@ -49,8 +52,8 @@ int	ft_print_hex(uintptr_t n)
 	}
 	else
 	{
-		sum = ft_print_hex(n / 16);
-		sum += ft_print_hex(n % 16);
+		sum = ft_print_hex(n / 16, specifier);
+		sum += ft_print_hex(n % 16, specifier);
 		return (sum);
 	}
 }
@@ -70,11 +73,10 @@ int	ft_printf_void(void *p)
 		addr = (uintptr_t)p;
 		ft_putstr_fd("0x", 1);
 		printed_chars = 2;
-		printed_chars += ft_print_hex(addr);
+		printed_chars += ft_print_hex(addr, 'x');
 	}
 	return (printed_chars);
 }
-
 
 int	ft_printf_char(char c)
 {
@@ -97,6 +99,8 @@ int	ft_printf_formatted(const char specifier, va_list args)
 		printed_chars = ft_printf_int(va_arg(args, int));
 	else if (specifier == 'u')
 		printed_chars = ft_printf_unsigned_int(va_arg(args, unsigned int));
+	else if (specifier == 'x' || specifier == 'X')
+		printed_chars = ft_print_hex(va_arg(args, unsigned int), specifier);
 	else if (specifier == '%')
 		printed_chars = ft_printf_char('%');
 	return (printed_chars);
