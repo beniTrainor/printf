@@ -6,7 +6,7 @@
 #    By: btrainor <btrainor@student.42barcelona.co  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/10 14:52:40 by btrainor          #+#    #+#              #
-#    Updated: 2026/11/26 17:36:56 by btrainor         ###   ########.fr        #
+#    Updated: 2026/11/26 19:36:10 by btrainor         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,7 +15,8 @@ SRC		:= ft_printf.c \
 			ft_putchar_fd.c \
 			ft_putstr_fd.c \
 			ft_strlen.c \
-			ft_itoa.c
+			ft_itoa.c \
+			ft_uitoa.c
 OBJ		:= $(SRC:.c=.o)
 CC		:= cc
 CFLAGS	:= -Wall -Werror -Wextra

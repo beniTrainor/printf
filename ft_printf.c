@@ -13,6 +13,18 @@ int	ft_printf_str(char *str)
 	return (ft_strlen(str));
 }
 
+int	ft_printf_unsigned_int(unsigned int u)
+{
+	char	*str;
+	int		len;
+
+	str = ft_uitoa(u);
+	len = ft_printf_str(str);
+	free(str);
+	return (len);
+}
+
+
 int	ft_printf_int(int n)
 {
 	char	*str;
@@ -83,8 +95,8 @@ int	ft_printf_formatted(const char specifier, va_list args)
 		printed_chars = ft_printf_void(va_arg(args, void *));
 	else if (specifier == 'd' || specifier == 'i')
 		printed_chars = ft_printf_int(va_arg(args, int));
-	//else if (specifier == 'u')
-	//	printed_chars = ft_printf_unsigned_int(va_arg(args, unsigned int));
+	else if (specifier == 'u')
+		printed_chars = ft_printf_unsigned_int(va_arg(args, unsigned int));
 	else if (specifier == '%')
 		printed_chars = ft_printf_char('%');
 	return (printed_chars);
@@ -117,10 +129,14 @@ int	ft_printf(char const *format, ...)
 
 //int	main(void)
 //{
-//	ft_printf(" %p ", 0);
-//	printf(" %p ", (void *)0);
-//	ft_printf(" %p ", 1);
-//	ft_printf(" %p ", 2);
-//	ft_printf(" %p ", 8);
-//	ft_printf(" %p ", 42);
+//	//ft_printf(" %p ", 0);
+//	//printf(" %p ", (void *)0);
+//	//ft_printf(" %p ", 1);
+//	//ft_printf(" %p ", 2);
+//	//ft_printf(" %p ", 8);
+//	//ft_printf(" %p ", 42);
+//
+//	unsigned int n = 1230;
+//	ft_printf("%u", n);
+//
 //}
