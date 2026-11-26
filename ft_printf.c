@@ -1,5 +1,17 @@
 #include "ft_printf.h"
 #include "libft.h"
+#include <stdio.h>
+
+int	ft_printf_str(char *str)
+{
+	if (!str)
+	{
+		ft_putstr_fd("(null)", 1);
+		return (6);
+	}
+	ft_putstr_fd(str, 1);
+	return (ft_strlen(str));
+}
 
 int	ft_printf_int(int n)
 {
@@ -12,35 +24,45 @@ int	ft_printf_int(int n)
 	return (len); 
 }
 
+int	ft_print_hex(uintptr_t n)
+{
+	char	*hexchars;
+	int		sum;
+
+	hexchars = "0123456789abcdef";
+	if (n < 16)
+	{
+		ft_putchar_fd(hexchars[n], 1);
+		return (1);
+	}
+	else
+	{
+		sum = ft_print_hex(n / 16);
+		sum += ft_print_hex(n % 16);
+		return (sum);
+	}
+}
+
 int	ft_printf_void(void *p)
 {
-	char			*hex_charset;	
-	int				i;
-	unsigned char	byte;
+	uintptr_t	addr;
+	int			printed_chars;
 
-	hex_charset = "0123456789abcdef";	
-	i = sizeof(p) - 1;
-	ft_putstr_fd("0x", 1);
-	while (i >= 0)
+	if (p == NULL)
 	{
-		byte = ((unsigned char *)&p)[i];
-		ft_putchar_fd(hex_charset[byte / 16], 1);
-		ft_putchar_fd(hex_charset[byte % 16], 1);
-		i--;
+		ft_putstr_fd("(nil)", 1);
+		printed_chars = 5;
 	}
-	return ((sizeof(p) + 1) * 2);
+	else
+	{
+		addr = (uintptr_t)p;
+		ft_putstr_fd("0x", 1);
+		printed_chars = 2;
+		printed_chars += ft_print_hex(addr);
+	}
+	return (printed_chars);
 }
 
-int	ft_printf_str(char *str)
-{
-	if (!str)
-	{
-		ft_putstr_fd("(null)", 1);
-		return (6);
-	}
-	ft_putstr_fd(str, 1);
-	return (ft_strlen(str));
-}
 
 int	ft_printf_char(char c)
 {
@@ -59,8 +81,10 @@ int	ft_printf_formatted(const char specifier, va_list args)
 		printed_chars = ft_printf_str(va_arg(args, char *));
 	else if (specifier == 'p')
 		printed_chars = ft_printf_void(va_arg(args, void *));
-	else if (specifier == 'd')
+	else if (specifier == 'd' || specifier == 'i')
 		printed_chars = ft_printf_int(va_arg(args, int));
+	//else if (specifier == 'u')
+	//	printed_chars = ft_printf_unsigned_int(va_arg(args, unsigned int));
 	else if (specifier == '%')
 		printed_chars = ft_printf_char('%');
 	return (printed_chars);
@@ -91,7 +115,12 @@ int	ft_printf(char const *format, ...)
 	return (printed_chars);
 }
 
-int	main(void)
-{
-	ft_printf(" %c-%c..%s ", 'c', 'd', "hello");
-}
+//int	main(void)
+//{
+//	ft_printf(" %p ", 0);
+//	printf(" %p ", (void *)0);
+//	ft_printf(" %p ", 1);
+//	ft_printf(" %p ", 2);
+//	ft_printf(" %p ", 8);
+//	ft_printf(" %p ", 42);
+//}
