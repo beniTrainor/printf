@@ -6,11 +6,11 @@
 /*   By: btrainor <btrainor@student.42barcelona.co  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/05 18:02:19 by btrainor          #+#    #+#             */
-/*   Updated: 2026/10/23 16:57:12 by btrainor         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:32:58 by btrainor         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "ft_printf.h"
 
 static int	count_digits(int n)
 {

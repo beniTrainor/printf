@@ -1,6 +1,5 @@
 #include "ft_printf.h"
 #include <stdio.h>
-#include "libft.h"
 
 int	ft_printf_str(char *str)
 {
