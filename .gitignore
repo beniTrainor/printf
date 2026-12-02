@@ -2,3 +2,4 @@ subject-*.pdf
 *.o
 *.swp
 a.out
+*.a
