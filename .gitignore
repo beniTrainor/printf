@@ -1,7 +1,8 @@
 subject-*.pdf
 *.o
+*/*.o
 *.swp
 a.out
 *.a
+*/*.a
 printfTester/
-libft/
