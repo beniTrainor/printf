@@ -4,3 +4,4 @@ subject-*.pdf
 a.out
 *.a
 printfTester/
+libft/
