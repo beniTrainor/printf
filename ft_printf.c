@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: btrainor <btrainor@student.42barcelona.co  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 15:45:03 by btrainor          #+#    #+#             */
+/*   Updated: 2026/12/02 15:46:02 by btrainor         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "ft_printf.h"
 #include <stdio.h>
 
@@ -23,7 +35,6 @@ int	ft_printf_unsigned_int(unsigned int u)
 	return (len);
 }
 
-
 int	ft_printf_int(int n)
 {
 	char	*str;
@@ -32,7 +43,7 @@ int	ft_printf_int(int n)
 	str = ft_itoa(n);
 	len = ft_printf_str(str);
 	free(str);
-	return (len); 
+	return (len);
 }
 
 int	ft_print_hex(uintmax_t n, char specifier)
@@ -107,8 +118,8 @@ int	ft_printf_formatted(const char specifier, va_list args)
 
 int	ft_printf(char const *format, ...)
 {
-	int	i;
-	int	printed_chars;
+	int		i;
+	int		printed_chars;
 	va_list	args;
 
 	i = 0;
@@ -125,7 +136,6 @@ int	ft_printf(char const *format, ...)
 			printed_chars += ft_printf_char(format[i]);
 		i++;
 	}
-
 	va_end(args);
 	return (printed_chars);
 }
