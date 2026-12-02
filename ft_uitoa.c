@@ -6,7 +6,7 @@
 /*   By: btrainor <btrainor@student.42barcelona.co  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 17:08:11 by btrainor          #+#    #+#             */
-/*   Updated: 2026/11/26 19:47:52 by btrainor         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:46:17 by btrainor         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,6 +74,6 @@ char	*ft_uitoa(unsigned int u)
 	if (!res)
 		return (NULL);
 	fill_nums(u, res);
-	res = ft_reverse(res);	
+	res = ft_reverse(res);
 	return (res);
 }
