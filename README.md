@@ -69,8 +69,8 @@ cc main.c -L. -lftprintf -o program
 ## Recursos
 
 - `man 3 stdarg`
-- [Variadic Functions in C - GeeksforGeeks](https://www.geeksforgeeks.org/c/variadic-functions-in-c/)
 - `man 3 printf`
+- [Variadic Functions in C - GeeksforGeeks](https://www.geeksforgeeks.org/c/variadic-functions-in-c/)
 
 ## Uso de la IA
 
